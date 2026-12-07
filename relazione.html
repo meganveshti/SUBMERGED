@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>SUBMERGED — Relazione di progetto</title>
+
+  <style>
+
+    :root {
+      --background: #02050f;
+      --surface: #071522;
+      --primary: #e6f4fa;
+      --secondary: #a0b7c5;
+      --accent: #65d8e8;
+      --line: rgba(101, 216, 232, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--primary);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--background);
+    }
+
+    .navigation {
+      max-width: 960px;
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+    }
+
+    .back-link {
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 64px 48px 52px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 6vw, 72px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: clamp(13px, 1.8vw, 19px);
+      line-height: 1.5;
+      color: var(--secondary);
+    }
+
+    .intro-description {
+      width: 68%;
+      max-width: 680px;
+      margin: 30px 0 0;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--secondary);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .index-heading {
+      display: flex;
+      align-items: center;
+      padding-bottom: 16px;
+    }
+
+    .index-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .archive-section {
+      border-top: 1px solid var(--line);
+    }
+
+    .archive-section:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .archive-section summary {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 0;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .archive-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .section-number {
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(17px, 2.2vw, 23px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--primary);
+    }
+
+    .archive-section summary:hover .section-title {
+      color: var(--accent);
+    }
+
+    .archive-section[open] .section-title {
+      color: var(--accent);
+    }
+
+    .toggle-icon {
+      position: relative;
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+
+    .toggle-icon::before,
+    .toggle-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: var(--accent);
+      transform: translate(-50%, -50%);
+    }
+
+    .toggle-icon::before {
+      width: 12px;
+      height: 1px;
+    }
+
+    .toggle-icon::after {
+      width: 1px;
+      height: 12px;
+    }
+
+    .archive-section[open] .toggle-icon::after {
+      display: none;
+    }
+
+    .archive-body {
+      margin-left: 36px;
+      padding: 8px 0 44px;
+    }
+
+    .content-title {
+      margin: 0 0 22px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+    }
+
+    .archive-body p {
+      max-width: 680px;
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--secondary);
+    }
+
+    .archive-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .palette-container {
+      max-width: 780px;
+      margin-top: 36px;
+    }
+
+    .figure-label {
+      margin-bottom: 16px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .swatch {
+      height: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .color-name {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    .color-code {
+      margin-top: 5px;
+      font-size: 10px;
+      color: var(--secondary);
+    }
+
+    .process-list {
+      max-width: 780px;
+      margin-top: 28px;
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 12px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .process-number {
+      padding-top: 3px;
+      font-size: 10px;
+      color: var(--accent);
+    }
+
+    .process-item h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .process-item p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .source-list {
+      max-width: 780px;
+      margin-top: 24px;
+    }
+
+    .source {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .source-name {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--primary);
+    }
+
+    .source-description {
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--secondary);
+    }
+
+    .source-arrow {
+      font-size: 17px;
+      text-align: right;
+      color: var(--accent);
+    }
+
+    a.source:hover .source-name {
+      color: var(--accent);
+    }
+
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .footer-content {
+      padding: 32px 48px 36px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-name {
+      margin-bottom: 7px;
+      font-size: 13px;
+      color: var(--primary);
+    }
+
+    .footer-course {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--secondary);
+    }
+
+    .footer-year {
+      text-align: right;
+    }
+
+    .footer-label {
+      margin-bottom: 7px;
+      font-size: 10px;
+      color: var(--secondary);
+    }
+
+    .footer-date {
+      font-size: 12px;
+      color: var(--primary);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    @media (max-width: 900px) {
+
+      .navigation,
+      .hero,
+      main,
+      .footer-content {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+
+      .hero {
+        padding-top: 52px;
+        padding-bottom: 44px;
+      }
+
+      .intro-description {
+        width: 80%;
+      }
+
+    }
+
+    @media (max-width: 600px) {
+
+      .navigation {
+        min-height: 64px;
+        padding: 16px 24px;
+        gap: 12px;
+      }
+
+      .logo {
+        font-size: 10px;
+        letter-spacing: 1.8px;
+      }
+
+      .back-link {
+        font-size: 10px;
+      }
+
+      .hero {
+        padding: 44px 24px 40px;
+      }
+
+      .hero .eyebrow {
+        margin-bottom: 20px;
+        font-size: 9px;
+      }
+
+      h1 {
+        font-size: clamp(30px, 9vw, 48px);
+      }
+
+      .subtitle {
+        font-size: clamp(11px, 3.4vw, 15px);
+      }
+
+      .intro-description {
+        width: 100%;
+        margin-top: 24px;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      main {
+        padding: 0 24px;
+      }
+
+      .archive-section summary {
+        grid-template-columns: 20px minmax(0, 1fr) 20px;
+        gap: 10px;
+        padding: 18px 0;
+      }
+
+      .section-title {
+        font-size: 17px;
+      }
+
+      .section-number {
+        font-size: 11px;
+      }
+
+      .archive-body {
+        margin-left: 0;
+        padding: 10px 0 32px;
+      }
+
+      .content-title {
+        font-size: 25px;
+      }
+
+      .archive-body p {
+        font-size: 14px;
+      }
+
+      .swatch {
+        height: 58px;
+      }
+
+      .color-name {
+        font-size: 9px;
+        overflow-wrap: anywhere;
+      }
+
+      .color-code {
+        font-size: 8px;
+        overflow-wrap: anywhere;
+      }
+
+      .process-item {
+        grid-template-columns: 20px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .footer-content {
+        padding: 28px 24px;
+        gap: 16px;
+      }
+
+      .footer-name {
+        font-size: 12px;
+      }
+
+      .footer-course {
+        max-width: 180px;
+        font-size: 10px;
+      }
+
+      .footer-date {
+        font-size: 11px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+    }
+
+    .globe-evolution {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.evolution-heading {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.evolution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 20px;
+  margin-top: 28px;
+}
+
+.evolution-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.evolution-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: contain;
+  background: #02050f;
+  border: 1px solid var(--line);
+}
+
+.evolution-number {
+  display: block;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.evolution-title {
+  margin: 8px 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.evolution-item figcaption p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--secondary);
+}
+
+@media (max-width: 600px) {
+  .evolution-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .evolution-heading {
+    font-size: 22px;
+  }
+}
+    
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <nav class="navigation">
+
+      <a class="logo" href="index.html">
+        SUBMERGED
+      </a>
+
+      <a class="back-link" href="index.html?v=2">
+  ← Torna all'esplorazione
+</a>
+
+    </nav>
+
+  </header>
+<section class="hero">
+
+  <div class="eyebrow">
+    Relazione di progetto
+  </div>
+
+  <h1>SUBMERGED</h1>
+
+  <p class="subtitle">
+    Un archivio della memoria sommersa
+  </p>
+
+  <p class="intro-description">
+  SUBMERGED è un archivio digitale interattivo
+  dedicato alla storia di 17 imbarcazioni e dei
+  loro naufragi. Attraverso un globo tridimensionale,
+  l'utente può esplorare i luoghi degli affondamenti,
+  consultare dati geografici e approfondire
+  le vicende storiche legate al patrimonio marittimo.
+</p>
+
+</section>
+
+<main>
+
+  <div class="index-heading">
+    <span class="index-label">
+      Il progetto
+    </span>
+  </div>
+
+  <details class="archive-section">
+
+    <summary>
+
+      <span class="section-number">01</span>
+
+      <h2 class="section-title">
+        Concept e obiettivi
+      </h2>
+
+      <span class="toggle-icon"
+            aria-hidden="true"></span>
+
+    </summary>
+
+    <div class="archive-body">
+
+      <h3 class="content-title">
+        La memoria sommersa
+      </h3>
+
+     <p>
+  SUBMERGED nasce dall'interesse per il mondo
+  sommerso e per le storie che si celano dietro
+  i naufragi. Il relitto viene interpretato
+  come una testimonianza del passato, capace
+  di raccontare eventi storici, trasformazioni
+  tecnologiche e vicende umane.
+</p>
+
+<p>
+  Le imbarcazioni selezionate appartengono
+  a epoche e contesti differenti: dalle navi
+  da guerra ai transatlantici, dalle imbarcazioni
+  commerciali alle spedizioni polari.
+  L'archivio comprende sia relitti ancora sommersi
+  sia imbarcazioni recuperate, delle quali viene
+  indicato il luogo storico del naufragio.
+</p>
+
+<p>
+  L'obiettivo del progetto è unire divulgazione
+  storica, visualizzazione dei dati ed esperienza
+  immersiva. L'utente può esplorare liberamente
+  il globo e approfondire le storie delle
+  imbarcazioni, costruendo un percorso personale
+  attraverso la memoria sommersa.
+</p>
+
+    </div>
+
+  </details>
+
+    <details class="archive-section">
+
+      <summary>
+
+        <span class="section-number">02</span>
+
+        <h2 class="section-title">
+          Identità visiva
+        </h2>
+
+        <span class="toggle-icon"
+              aria-hidden="true"></span>
+
+      </summary>
+
+      <div class="archive-body">
+
+        <h3 class="content-title">
+          Il linguaggio degli abissi
+        </h3>
+
+  <p>
+  L'identità visiva di SUBMERGED si ispira
+  all'esplorazione oceanografica e agli strumenti
+  di rilevamento sottomarino, con l'obiettivo
+  di evocare profondità, mistero e scoperta.
+</p>
+
+<p>
+  La palette cromatica combina tonalità scure
+  di blu e nero con dettagli ciano luminosi,
+  richiamando l'atmosfera degli abissi.
+  Il giallo evidenzia il relitto selezionato,
+  distinguendolo dagli altri punti del globo.
+</p>
+
+<p>
+  La scelta tipografica affianca il Cormorant
+  Garamond, utilizzato per il titolo e i nomi
+  delle imbarcazioni, all'Arial, impiegato
+  per i testi informativi e gli elementi
+  dell'interfaccia. Il contrasto tra i due
+  caratteri unisce eleganza e leggibilità.
+</p>
+
+<p>
+  L'ambientazione realistica dell'introduzione
+  si contrappone alla rappresentazione
+  cartografica stilizzata del globo.
+  Questa scelta permette di distinguere
+  la componente immersiva del progetto
+  da quella informativa e interattiva.
+</p>
+        <div class="palette-container">
+
+          <div class="figure-label">
+            Palette cromatica
+          </div>
+
+        <div class="palette">
+
+  <div class="color-sample">
+    <div class="swatch" style="background: #020612;"></div>
+    <div class="color-name">Abisso</div>
+    <div class="color-code">#020612</div>
+  </div>
+
+  <div class="color-sample">
+    <div class="swatch" style="background: #0A1E30;"></div>
+    <div class="color-name">Oceano</div>
+    <div class="color-code">#0A1E30</div>
+  </div>
+
+  <div class="color-sample">
+    <div class="swatch" style="background: #00E6FF;"></div>
+    <div class="color-name">Segnale</div>
+    <div class="color-code">#00E6FF</div>
+  </div>
+
+  <div class="color-sample">
+    <div class="swatch" style="background: #E6F4FA;"></div>
+    <div class="color-name">Luce</div>
+    <div class="color-code">#E6F4FA</div>
+  </div>
+
+  <div class="color-sample">
+    <div class="swatch" style="background: #FFD746;"></div>
+    <div class="color-name">Selezione</div>
+    <div class="color-code">#FFD746</div>
+  </div>
+
+</div>
+
+        </div>
+
+      </div>
+
+    </details>
+
+    <details class="archive-section">
+
+      <summary>
+
+        <span class="section-number">03</span>
+
+        <h2 class="section-title">
+          Sviluppo e interazione
+        </h2>
+
+        <span class="toggle-icon"
+              aria-hidden="true"></span>
+
+      </summary>
+
+      <div class="archive-body">
+
+        <h3 class="content-title">
+          Dall'idea all'interazione
+        </h3>
+<p>
+  Il progetto è stato sviluppato in JavaScript
+  attraverso la libreria p5.js e il rendering
+  WEBGL. I dati geografici di Natural Earth
+  sono stati utilizzati per rappresentare
+  i contorni dei continenti sulla superficie
+  tridimensionale del globo.
+</p>
+
+<p>
+  L'utente può ruotare il globo, modificarne
+  lo zoom e cercare le imbarcazioni attraverso
+  il loro nome. La selezione di un marker
+  apre una scheda sintetica contenente
+  le informazioni principali del naufragio,
+  dalla quale è possibile accedere a una
+  scheda completa con immagini, dati
+  e approfondimenti storici.
+</p>
+
+<p>
+  L'interfaccia mostra le coordinate geografiche
+  durante la rotazione del globo e integra
+  una scala di profondità da 0 a 5.000 metri.
+  L'indicatore animato raggiunge la profondità
+  associata all'imbarcazione selezionata,
+  permettendo di confrontare le diverse
+  condizioni dei naufragi.
+</p>
+
+      </div>
+
+    </details>
+
+    <details class="archive-section">
+
+      <summary>
+
+        <span class="section-number">04</span>
+
+        <h2 class="section-title">
+          Processo progettuale
+        </h2>
+
+        <span class="toggle-icon"
+              aria-hidden="true"></span>
+
+      </summary>
+
+      <div class="archive-body">
+
+        <h3 class="content-title">
+          Problemi e soluzioni
+        </h3>
+
+        <p>
+          Durante lo sviluppo sono state affrontate
+          diverse difficoltà tecniche e progettuali,
+          con l'obiettivo di migliorare la precisione
+          e la fluidità dell'esperienza.
+        </p>
+
+        <div class="process-list">
+
+          <div class="process-item">
+
+            <span class="process-number">01</span>
+
+            <div>
+
+              <h3>Orientamento geografico</h3>
+
+              <p>
+                Correzione della conversione delle
+                coordinate geografiche per ottenere
+                il corretto orientamento del globo.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="process-item">
+
+            <span class="process-number">02</span>
+
+            <div>
+
+              <h3>Schede informative</h3>
+
+              <p>
+                Integrazione delle schede con la
+                posizione dei marker, mantenendo
+                una relazione visiva con il
+                relitto selezionato.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="process-item">
+
+            <span class="process-number">03</span>
+
+            <div>
+
+              <h3>Selezione e zoom</h3>
+
+            <p>
+  Durante l'ingrandimento del globo, le aree
+  cliccabili non coincidevano correttamente
+  con la posizione dei marker. Il problema
+  è stato risolto utilizzando le matrici
+  di proiezione WEBGL per ricalcolare
+  la posizione dei punti sullo schermo
+  in funzione dello zoom e della rotazione.
+</p>
+
+            </div>
+
+          </div>
+
+          <div class="process-item">
+
+            <span class="process-number">04</span>
+
+            <div>
+
+              <h3>Sequenza introduttiva</h3>
+
+              <p>
+                Revisione delle animazioni e delle
+                transizioni per rendere più coerente
+                il passaggio dalla discesa negli
+                abissi all'archivio interattivo.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+     <div class="globe-evolution">
+
+  <h3 class="evolution-heading">
+    Evoluzione dell'introduzione
+  </h3>
+
+  <p>
+   <p>
+  La schermata introduttiva è passata da
+  un'impostazione grafica di carattere tecnico
+  a un'estetica cinematografica e immersiva.
+  L'ambientazione sottomarina realistica,
+  la revisione tipografica e la riduzione
+  degli elementi grafici valorizzano
+  l'atmosfera del progetto. L'utente può
+  scegliere se vivere la sequenza di immersione
+  oppure accedere direttamente all'archivio.
+</p>
+  </p>
+
+  <div class="evolution-grid">
+
+    <figure class="evolution-item">
+
+      <img src="intro-01.png"
+           alt="Prima versione dell'introduzione"
+           loading="lazy"
+           style="aspect-ratio: 16 / 9;">
+
+      <figcaption>
+
+        <span class="evolution-number">01</span>
+
+        <h4 class="evolution-title">
+          Versione iniziale
+        </h4>
+
+        <p>
+          Illustrazione stilizzata del relitto
+          e interfaccia di ispirazione tecnica.
+        </p>
+
+      </figcaption>
+
+    </figure>
+
+    <figure class="evolution-item">
+
+      <img src="intro-02.png"
+           alt="Versione definitiva dell'introduzione"
+           loading="lazy"
+           style="aspect-ratio: 16 / 9;">
+
+      <figcaption>
+
+        <span class="evolution-number">02</span>
+
+        <h4 class="evolution-title">
+          Versione definitiva
+        </h4>
+
+        <p>
+          Ambientazione sottomarina realistica,
+          revisione tipografica e semplificazione
+          dell'interfaccia.
+        </p>
+
+      </figcaption>
+
+    </figure>
+
+  </div>
+
+</div>
+
+<div class="globe-evolution">
+
+  <h3 class="evolution-heading">
+    Evoluzione del globo
+  </h3>
+
+  <p>
+    Inizialmente il progetto prevedeva una
+    rappresentazione più realistica del globo
+    terrestre, vicina all'aspetto naturale
+    del pianeta. Durante le sperimentazioni
+    grafiche è emersa la necessità di adottare
+    una soluzione più essenziale, che valorizzasse
+    la leggibilità dei dati e dei relitti.
+  </p>
+
+  <p>
+    Per il globo si è quindi preferita una
+    rappresentazione cartografica stilizzata,
+    ispirata agli strumenti di esplorazione
+    oceanografica. Le diverse fasi di sviluppo
+    mostrano la progressiva definizione della
+    superficie, dei contorni geografici,
+    dei marker e dell'interfaccia.
+  </p>
+
+  <div class="evolution-grid">
+
+    <figure class="evolution-item">
+
+      <img src="2.png"
+           alt="Prima sperimentazione cartografica"
+           loading="lazy">
+
+      <figcaption>
+
+        <span class="evolution-number">01</span>
+
+        <h4 class="evolution-title">
+          Ricerca cartografica
+        </h4>
+
+        <p>
+          Prima sperimentazione dei contorni
+          geografici e della rappresentazione
+          attraverso punti luminosi.
+        </p>
+
+      </figcaption>
+
+    </figure>
+
+    <figure class="evolution-item">
+
+      <img src="3.png"
+           alt="Definizione della superficie del globo"
+           loading="lazy">
+
+      <figcaption>
+
+        <span class="evolution-number">02</span>
+
+        <h4 class="evolution-title">
+          Definizione della superficie
+        </h4>
+
+        <p>
+          Introduzione della superficie sferica,
+          dei meridiani e dei paralleli per
+          migliorare la leggibilità del globo.
+        </p>
+
+      </figcaption>
+
+    </figure>
+
+    <figure class="evolution-item">
+
+      <img src="4.png"
+           alt="Prima versione dell'archivio dei relitti"
+           loading="lazy">
+
+      <figcaption>
+
+        <span class="evolution-number">03</span>
+
+        <h4 class="evolution-title">
+          Integrazione dei relitti
+        </h4>
+
+        <p>
+          Inserimento dei marker luminosi,
+          delle coordinate geografiche e
+          dei controlli di ingrandimento.
+        </p>
+
+      </figcaption>
+
+    </figure>
+
+    <figure class="evolution-item">
+
+      <img src="5.png"
+           alt="Versione definitiva del globo"
+           loading="lazy">
+
+      <figcaption>
+
+        <span class="evolution-number">04</span>
+
+        <h4 class="evolution-title">
+          Versione definitiva
+        </h4>
+
+        <p>
+          Perfezionamento dell'identità cromatica,
+          della luminosità, dell'orientamento
+          geografico e della rappresentazione
+          dei marker.
+        </p>
+
+      </figcaption>
+
+    </figure>
+
+  </div>
+
+</div>
+        
+      </div>
+
+    </details>
+
+    <details class="archive-section">
+
+      <summary>
+
+        <span class="section-number">05</span>
+
+        <h2 class="section-title">
+          Fonti e crediti
+        </h2>
+
+        <span class="toggle-icon"
+              aria-hidden="true"></span>
+
+      </summary>
+
+      <div class="archive-body">
+
+        <h3 class="content-title">
+          Risorse del progetto
+        </h3>
+
+       <div class="source-list">
+
+  <a class="source"
+     href="https://p5js.org/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        p5.js — Versione 1.9.0
+      </div>
+      <div class="source-description">
+        Libreria JavaScript utilizzata per lo sviluppo
+        delle animazioni, del globo tridimensionale
+        e delle interazioni.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Natural Earth
+      </div>
+      <div class="source-description">
+        Dataset geografico in formato GeoJSON
+        utilizzato per la rappresentazione
+        cartografica dei continenti.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://www.noaa.gov/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        NOAA
+      </div>
+      <div class="source-description">
+        Riferimento per la documentazione oceanografica,
+        geografica e archeologica dei relitti,
+        in particolare della USS Monitor.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://parks.canada.ca/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Parks Canada
+      </div>
+      <div class="source-description">
+        Documentazione storica e archeologica
+        relativa alla spedizione Franklin
+        e al ritrovamento della HMS Terror.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://www.vasamuseet.se/en"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Vasa Museum
+      </div>
+      <div class="source-description">
+        Documentazione sulla storia, sul naufragio,
+        sul recupero e sulla conservazione del Vasa.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://maryrose.org/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Mary Rose Museum
+      </div>
+      <div class="source-description">
+        Documentazione storica e archeologica
+        relativa alla Mary Rose e alle ipotesi
+        sulle cause del suo affondamento.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://endurance22.org/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Endurance22
+      </div>
+      <div class="source-description">
+        Documentazione relativa alla spedizione
+        di ricerca e al ritrovamento
+        dell'Endurance nel 2022.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://en.wikipedia.org/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Wikipedia
+      </div>
+      <div class="source-description">
+        Riferimento enciclopedico e risorsa
+        per le immagini storiche delle imbarcazioni.
+        I collegamenti alle relative pagine
+        sono disponibili nelle schede informative.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://commons.wikimedia.org/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Wikimedia Commons
+      </div>
+      <div class="source-description">
+        Archivio fotografico e documentario.
+        Autori, crediti e licenze sono riportati
+        nelle pagine dei rispettivi file originali.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://www.mediawiki.org/wiki/API:Pageimages"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        MediaWiki — PageImages API
+      </div>
+      <div class="source-description">
+        Servizio utilizzato per il caricamento
+        dinamico delle immagini nelle schede
+        di approfondimento.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <a class="source"
+     href="https://fonts.google.com/specimen/Cormorant+Garamond"
+     target="_blank"
+     rel="noopener noreferrer">
+    <div>
+      <div class="source-name">
+        Cormorant Garamond
+      </div>
+      <div class="source-description">
+        Carattere tipografico utilizzato per
+        il titolo del progetto e i nomi dei relitti,
+        scelto per il suo carattere storico ed editoriale.
+      </div>
+    </div>
+    <span class="source-arrow">↗</span>
+  </a>
+
+  <div class="source">
+    <div>
+      <div class="source-name">
+        Arial
+      </div>
+      <div class="source-description">
+        Carattere tipografico utilizzato per
+        i testi informativi, i dati e gli elementi
+        dell'interfaccia.
+      </div>
+    </div>
+  </div>
+
+  <div class="source">
+    <div>
+      <div class="source-name">
+        Immagini generate con intelligenza artificiale
+      </div>
+      <div class="source-description">
+        Le immagini dell'ambiente sottomarino
+        e del relitto presenti nella sequenza
+        introduttiva sono state generate
+        appositamente per il progetto.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+      </div>
+
+    </details>
+
+  </main>
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+
+        <div class="footer-name">
+          Megan Veshti
+        </div>
+
+        <div class="footer-course">
+          Tecniche dei nuovi media integrati
+        </div>
+
+      </div>
+
+      <div class="footer-year">
+
+        <div class="footer-label">
+          Anno accademico
+        </div>
+
+        <div class="footer-date">
+          2025 / 2026
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+<script>
+  const origine = new URLSearchParams(window.location.search).get("origine");
+
+  if (origine === "globo") {
+    document.querySelectorAll('a[href^="index.html"]').forEach(link => {
+      link.href = "index.html?schermata=globo";
+    });
+  }
+</script>
+</body>
+
+</html>
