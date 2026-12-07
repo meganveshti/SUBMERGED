@@ -4,6 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archivio Storico Relitti Abissali 3D</title>
+  <meta name="description" content="SUBMERGED — Un archivio digitale interattivo dedicato alla storia di 17 imbarcazioni e dei loro naufragi.">
+<meta name="author" content="Megan Veshti">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="SUBMERGED">
+<meta property="og:title" content="SUBMERGED — Un archivio della memoria sommersa">
+<meta property="og:description" content="Esplora un globo interattivo e scopri le storie custodite negli abissi.">
+<meta property="og:url" content="https://meganveshti.github.io/SUBMERGED/">
+<meta property="og:image" content="https://meganveshti.github.io/SUBMERGED/intro-02.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SUBMERGED — Un archivio della memoria sommersa">
+<meta name="twitter:description" content="Esplora un globo interattivo e scopri le storie custodite negli abissi.">
+<meta name="twitter:image" content="https://meganveshti.github.io/SUBMERGED/intro-02.png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
   <style>
     body {
@@ -32,6 +47,26 @@
 ">
   Info
 </a>
- 
+ <a id="homeButton" href="index.html" aria-label="Torna alla schermata iniziale" style="
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 30px;
+  width: 185px;
+  height: 36px;
+  z-index: 999;
+  cursor: pointer;
+"></a>
+
+<script>
+  function aggiornaHomeButton() {
+    document.getElementById("homeButton").style.display =
+      statoSito === "GLOBO" ? "block" : "none";
+
+    requestAnimationFrame(aggiornaHomeButton);
+  }
+
+  aggiornaHomeButton();
+</script>
 </body>
 </html>
